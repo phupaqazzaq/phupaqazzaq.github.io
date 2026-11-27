@@ -359,6 +359,25 @@ footer ul{margin:8px 0 0;padding-left:18px;display:flex;flex-direction:column;ga
 footer a{color:var(--on-navy-muted);overflow-wrap:anywhere}
 footer a:hover{color:var(--gold-hi)}
 footer h4{margin:0;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--white)}
+
+/* ---------- VIDEOS ---------- */
+.videos .vid-grid{display:grid;grid-template-columns:auto auto;justify-content:start;gap:24px;align-items:start}
+.vid.wide{max-width:calc(var(--vidH) * 16 / 9 + 30px)}
+.vid.tall{max-width:calc(var(--vidH) * 9 / 16 + 30px)}
+@media (max-width:860px){.videos .vid-grid{grid-template-columns:minmax(0,1fr)}}
+.vid{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.vid .frame{position:relative;width:100%;border-radius:10px;overflow:hidden;background:var(--navy-deep)}
+.vid .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.videos{--vidH:clamp(240px,calc(100vh - 400px),440px)}
+.vid .frame{height:var(--vidH);width:auto;max-width:100%;margin-inline:auto}
+.vid.tall .frame{aspect-ratio:9/16}
+.vid.wide .frame{aspect-ratio:16/9}
+@media (max-width:860px){.videos .vid-grid{grid-template-columns:minmax(0,1fr)}.vid.wide,.vid.tall{max-width:none}.videos{--vidH:auto}.vid.wide .frame{height:auto;width:100%}.vid.tall .frame{height:min(560px,70vh)}}
+.vid .who{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.vid h3{font-family:var(--f-display);font-size:1.45rem;font-weight:600;line-height:1.1}
+.vid p{color:var(--muted);font-size:.88rem}
+.vid a.open{color:var(--teal);font:600 var(--s-sm) var(--f-body);text-decoration:none;align-self:flex-start}
+.vid a.open:hover{text-decoration:underline}
 </style>
 
 <div class="notice"><div class="wrap">Student campaign prototype for ITLG311 Business Communication. Not an official Mahidol University website. Confirm all details at <a href="https://www.ict.mahidol.ac.th/en/" target="_blank" rel="noopener">ict.mahidol.ac.th</a>.</div></div>
@@ -369,6 +388,7 @@ footer h4{margin:0;font-size:11px;font-weight:600;letter-spacing:.14em;text-tran
     <nav aria-label="Sections">
       <a href="#values">Our values</a>
       <a href="#why">Why MUICT</a>
+      <a href="#videos">Videos</a>
       <a href="#fields">Fields</a>
       <a href="#fees">Fees</a>
       <a href="#apply">Apply</a>
@@ -509,6 +529,32 @@ footer h4{margin:0;font-size:11px;font-weight:600;letter-spacing:.14em;text-tran
         <p class="muted" style="font-size:var(--s-sm)">Neighbouring countries, shared values, and a direct flight of about 1.5 hours. Family visits are easy in both directions.</p>
       </div>
       <!-- Testimonial slot: add the confirmed Myanmar student testimonial (quote, name, year, track) here. -->
+    </div>
+  </div>
+</section>
+
+<!-- VIDEOS -->
+<section class="band videos" id="videos" aria-labelledby="vidH" data-page data-label="Videos">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">See it for yourself</span>
+      <h2 id="vidH">Watch our two short videos.</h2>
+      <p>A one-minute campus tour for students, and a short guide for parents on trust, home, cost, the future and next steps.</p>
+    </div>
+    <div class="vid-grid">
+      <article class="vid tall">
+        <div class="frame"><iframe src="https://drive.google.com/file/d/1NMljy8VOtReRhq4laKfqR1i0b7DNK-F6/preview" title="Campus tour video for students (1 minute)" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
+        <span class="who">For students · 1 min</span>
+        <h3>A tour of ICT Mahidol</h3>
+        <a class="open" href="https://drive.google.com/file/d/1NMljy8VOtReRhq4laKfqR1i0b7DNK-F6/view?usp=sharing" target="_blank" rel="noopener">Open in Google Drive ↗</a>
+      </article>
+      <article class="vid wide">
+        <div class="frame"><iframe src="https://drive.google.com/file/d/1b_Ko61GlUG1-ZcfTSX4jofvnlt3mkkRc/preview" title="Video for parents and guardians (2 min 50 s)" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
+        <span class="who">For parents and guardians · 2 min 50 s</span>
+        <h3>Why ICT Mahidol could be right for your child</h3>
+        <p>A respected degree, close to home, with one flat fee. English captions throughout.</p>
+        <a class="open" href="https://drive.google.com/file/d/1b_Ko61GlUG1-ZcfTSX4jofvnlt3mkkRc/view?usp=sharing" target="_blank" rel="noopener">Open in Google Drive ↗</a>
+      </article>
     </div>
   </div>
 </section>
